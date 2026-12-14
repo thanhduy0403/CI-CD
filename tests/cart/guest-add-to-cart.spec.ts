@@ -11,7 +11,7 @@ test.describe("Cart - Guest User", () => {
     const homePage = new HomePage(page);
     const loginRequiredModal = new LoginRequiredModal(page);
     const loginPage = new LoginPage(page);
-    const productName = "Playwright with Java";
+    const productName = "Selenium For Web Automation";
     // vào home khi chưa login
     await homePage.gotoDomain();
     // click add to cart
