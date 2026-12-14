@@ -25,10 +25,21 @@ export default defineConfig({
   reporter: "html",
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    headless: false,
+    // Tự động bật headless (chạy ngầm) khi ở trên CI (GitHub Actions),
+    // và bật giao diện khi chạy ở máy cá nhân
+    headless: process.env.CI ? true : false,
+
+    // Nếu ở trên CI thì không làm chậm, ở máy nhà thì làm chậm để dễ nhìn
     launchOptions: {
-      slowMo: 1000,
+      slowMo: process.env.CI ? 0 : 1000,
     },
+
+    // Tự động chụp ảnh màn hình nếu test bị lỗi
+    screenshot: "only-on-failure",
+    trace: "retain-on-failure",
+
+    // (Tùy chọn) Khai báo URL trang web của bạn nếu có
+    // baseURL: 'https://trang-web-cua-ban.com',
   },
   /* Configure projects for major browsers */
   projects: [
