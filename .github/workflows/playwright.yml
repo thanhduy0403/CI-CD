@@ -20,11 +20,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # BƯỚC CACHE TRÌNH DUYỆT (MỚI THÊM)
+      - name: Cache Playwright Browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('**/package-lock.json') }}
+
+      # BƯỚC CÀI ĐẶT TRÌNH DUYỆT (ĐÃ SỬA ĐỂ DÙNG CACHE)
       - name: Install Playwright Browsers
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps
 
       - name: Run Playwright tests
-
         run: npx playwright test
 
       - uses: actions/upload-artifact@v4
