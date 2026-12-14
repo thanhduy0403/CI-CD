@@ -3,7 +3,6 @@ import CartPage from "../../pages/cart/CartPage";
 
 test.describe("Cart", () => {
   test("Add to Cart", async ({ page, homePage, loggedIn }) => {
-    await homePage.gotoDomain();
     const cartPage = new CartPage(page);
     const productName = await homePage.addProductToCart(
       "Selenium For Web Automation",

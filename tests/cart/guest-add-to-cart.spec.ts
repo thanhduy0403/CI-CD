@@ -29,6 +29,5 @@ test.describe("Cart - Guest User", () => {
     await homePage.addProductToCart(productName);
     // kiểm tra sản phẩm đã có trong giỏ hàng chưa
     await homePage.clickCart();
-    await page.pause();
   });
 });
