@@ -8,6 +8,7 @@ class CartPage {
     this.page = page;
     this.totalPrice = page.getByRole("heading", { name: /Total Price/ });
   }
+  // check cache speed
   getProduct(productName: string) {
     return this.page.getByText(productName, {
       exact: true,
