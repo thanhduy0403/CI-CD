@@ -2,7 +2,7 @@ import { test } from "@playwright/test";
 import LoginPage from "../../pages/auth/LoginPage";
 import loginTestData from "../../data/login.data";
 
-// test luồng login
+// update code login
 test.describe("Login", () => {
   for (const data of loginTestData) {
     test(data.testCase, async ({ page }) => {
