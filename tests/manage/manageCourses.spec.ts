@@ -4,7 +4,10 @@ import Manage from "../../pages/manage/ManageCourses";
 import { manageCourseData } from "../../data/manage.data";
 test.describe("Manage", () => {
   for (const testData of manageCourseData) {
-    test(testData.testCase, async ({ page, homePage, loggedIn }) => {
+    const tag =
+      testData.isSmoke === true ? ["@smoke", "@regression"] : "@regression";
+
+    test(testData.testCase, { tag }, async ({ page, homePage, loggedIn }) => {
       const managePage = new Manage(page);
 
       // Điều hướng

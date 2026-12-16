@@ -8,7 +8,11 @@ import { registerData } from "../../data/register.data";
 // e2e test register
 test.describe("Register", () => {
   for (const data of registerData) {
-    test(data.testCase, async ({ page }) => {
+    const tag =
+      data.expectedLogin === "success"
+        ? ["@smoke", "@regression"]
+        : "@regression";
+    test(data.testCase, { tag }, async ({ page }) => {
       const loginPage = new LoginPage(page);
 
       // Login page

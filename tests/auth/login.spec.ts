@@ -5,7 +5,9 @@ import loginTestData from "../../data/login.data";
 // update code login
 test.describe("Login", () => {
   for (const data of loginTestData) {
-    test(data.testCase, async ({ page }) => {
+    const tag =
+      data.expected === "success" ? ["@smoke", "@regression"] : "@regression";
+    test(data.testCase, { tag }, async ({ page }) => {
       const loginPage = new LoginPage(page);
       await loginPage.gotoDomainLogin();
       await loginPage.loginApplication(data.email, data.password);
