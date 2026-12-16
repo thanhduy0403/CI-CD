@@ -1,8 +1,7 @@
 const authData = {
   admin: {
-    email: "admin@email.com",
-    password: "admin@123",
-    expect: "success",
+    email: process.env.ADMIN_EMAIL || "",
+    password: process.env.ADMIN_PASSWORD || "",
   },
 };
 
