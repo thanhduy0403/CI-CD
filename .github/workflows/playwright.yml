@@ -5,6 +5,12 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  # Chạy tự động lúc 10:05 sáng giờ Việt Nam (03:05 UTC) mỗi ngày
+  schedule:
+    - cron: "5 3 * * *"
+
+  # Cho phép bấm chạy tay trực tiếp trên giao diện GitHub
+  workflow_dispatch:
 
 jobs:
   test:
