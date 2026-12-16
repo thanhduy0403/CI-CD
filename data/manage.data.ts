@@ -32,6 +32,7 @@ export const manageCourseData = [
       category: "testing",
     } as CourseData,
     expectedSaveSuccess: true,
+    isSmoke: true,
   },
   {
     testCase: "Add course - Missing Name",
@@ -47,6 +48,7 @@ export const manageCourseData = [
       category: "testing",
     } as CourseData,
     expectedSaveSuccess: false,
+    isSmoke: false,
   },
   {
     testCase: "Add course - Negative Price",
@@ -63,6 +65,7 @@ export const manageCourseData = [
       category: "JavaScript",
     } as CourseData,
     expectedSaveSuccess: true,
+    isSmoke: false,
   },
   {
     testCase: "Add course - Missing Category",
@@ -78,5 +81,6 @@ export const manageCourseData = [
       category: "",
     } as CourseData,
     expectedSaveSuccess: false,
+    isSmoke: false,
   },
 ];

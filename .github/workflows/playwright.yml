@@ -5,11 +5,8 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
-  # Chạy tự động lúc 10:05 sáng giờ Việt Nam (03:05 UTC) mỗi ngày
   schedule:
-    - cron: "5 3 * * *"
-
-  # Cho phép bấm chạy tay trực tiếp trên giao diện GitHub
+    - cron: "5 3 * * *" # 10:05 sáng giờ Việt Nam
   workflow_dispatch:
 
 jobs:
@@ -22,11 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
-      # BƯỚC CACHE TRÌNH DUYỆT (MỚI THÊM)
       - name: Cache Playwright Browsers
         id: playwright-cache
         uses: actions/cache@v4
@@ -34,13 +31,17 @@ jobs:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('**/package-lock.json') }}
 
-      # BƯỚC CÀI ĐẶT TRÌNH DUYỆT (ĐÃ SỬA ĐỂ DÙNG CACHE)
       - name: Install Playwright Browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps
 
       - name: Run Playwright tests
-        run: npx playwright test
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ github.event_name }}" = "push" ]; then
+            npm run test:smoke
+          else
+            npm run test:regression
+          fi
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
           ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
